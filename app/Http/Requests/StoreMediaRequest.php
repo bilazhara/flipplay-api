@@ -26,6 +26,8 @@ class StoreMediaRequest extends FormRequest
             'genres.*' => ['string'],
             'episodes' => ['nullable', 'integer', 'min:1'],
             'chapters' => ['nullable', 'integer', 'min:1'],
+            // BARU: validasi file upload (opsional, hanya gambar, maks 10 MB)
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 
@@ -40,6 +42,10 @@ class StoreMediaRequest extends FormRequest
             'score.required' => 'Skor wajib diisi',
             'score.between'  => 'Skor harus antara 0 sampai 10',
             'genres.required' => 'Genre wajib diisi minimal satu',
+            // BARU
+            'thumbnail.image' => 'Thumbnail harus berupa gambar',
+            'thumbnail.mimes' => 'Thumbnail harus berformat jpg, jpeg, png, atau webp',
+            'thumbnail.max'   => 'Ukuran thumbnail maksimal 10 MB',
         ];
     }
 }

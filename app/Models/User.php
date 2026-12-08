@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
-class User extends Authenticatable
+class User extends Authenticatable implements JWTSubject
 {
     use HasFactory, Notifiable;
 
@@ -27,5 +28,17 @@ class User extends Authenticatable
     public function media(): BelongsToMany
     {
         return $this->belongsToMany(Media::class);
+    }
+
+    // Identitas yang disimpan di dalam token (claim "sub")
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    // Data tambahan di payload token (dikosongkan)
+    public function getJWTCustomClaims(): array
+    {
+        return [];
     }
 }

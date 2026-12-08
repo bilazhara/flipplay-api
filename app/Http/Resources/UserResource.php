@@ -13,7 +13,7 @@ class UserResource extends JsonResource
             'id'    => $this->id,
             'name'  => $this->name,
             'email' => $this->email,
-            // hanya muncul kalau relasi media sudah di-load
+            'role'  => $this->role,
             'media' => MediaResource::collection($this->whenLoaded('media')),
         ];
     }

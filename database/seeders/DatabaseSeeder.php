@@ -20,5 +20,8 @@ class DatabaseSeeder extends Seeder
         $user->media()->attach([$frieren->id, $steins->id, $berserk->id]);
 
         User::create(['name' => 'Budi', 'email' => 'budi@example.com', 'password' => 'password']);
+
+        // BARU: akun creator dibuat lewat seeder
+        $this->call(CreatorSeeder::class);
     }
 }

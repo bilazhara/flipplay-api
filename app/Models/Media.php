@@ -9,7 +9,7 @@ class Media extends Model
 {
     protected $table = 'media';
 
-    protected $fillable = ['title', 'type', 'year', 'score', 'genres', 'episodes', 'chapters'];
+    protected $fillable = ['title', 'type', 'year', 'score', 'genres', 'episodes', 'chapters', 'thumbnail']; // BARU: thumbnail
 
     protected $casts = [
         'genres' => 'array',

@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage; // BARU
 
 class MediaResource extends JsonResource
 {
@@ -18,6 +19,9 @@ class MediaResource extends JsonResource
             'genres'   => $this->genres,
             'episodes' => $this->when($this->type === 'anime', $this->episodes),
             'chapters' => $this->when($this->type === 'manga', $this->chapters),
+            // BARU: path di storage dan URL publik yang bisa dibuka di browser
+            'thumbnail'     => $this->thumbnail,
+            'thumbnail_url' => $this->thumbnail ? Storage::disk('public')->url($this->thumbnail) : null,
             // hanya muncul kalau relasi users sudah di-load
             'users'    => UserResource::collection($this->whenLoaded('users')),
         ];
