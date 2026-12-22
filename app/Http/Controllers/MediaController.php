@@ -23,9 +23,9 @@ class MediaController extends Controller
 
     // GET /api/media/{media}  -> detail + pengguna yang mengoleksinya
     public function show(Media $media)
-    {
-        return new MediaResource($media->load('users'));
-    }
+{
+    return new MediaResource($media);
+}
 
     // POST /api/creator/media
     public function store(StoreMediaRequest $request)

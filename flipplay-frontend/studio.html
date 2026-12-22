@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Studio | FlipPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🎨 Studio</h1>
+    <nav><a href="index.html">Beranda</a> <button onclick="logout()">Keluar 👋</button></nav>
+  </header>
+  <main class="card">
+    <h2>Tambah konten</h2>
+    <form id="media-form" novalidate>
+      <label>Judul<input name="title"></label>
+      <p class="error" id="error-title"></p>
+      <label>Jenis
+        <select name="type"><option value="anime">Anime</option><option value="manga">Manga</option></select>
+      </label>
+      <p class="error" id="error-type"></p>
+      <label>Tahun<input name="year" type="number"></label>
+      <p class="error" id="error-year"></p>
+      <label>Skor (0-10)<input name="score" type="number" step="0.1"></label>
+      <p class="error" id="error-score"></p>
+      <label>Genre
+        <select name="genre_text">
+          <option value="">Pilih genre</option>
+          <option>Action</option>
+          <option>Adventure</option>
+          <option>Comedy</option>
+          <option>Drama</option>
+          <option>Fantasy</option>
+          <option>Romance</option>
+          <option>Sci-Fi</option>
+          <option>Suspense</option>
+        </select>
+      </label>
+      <p class="error" id="error-genres"></p>
+      <label>Gambar cover<input name="thumbnail" type="file" accept="image/*"></label>
+      <p class="error" id="error-thumbnail"></p>
+      <button type="submit">Simpan 🌷</button>
+    </form>
+  </main>
+  <p id="status" class="sub"></p>
+  <section id="list" class="grid"></section>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
