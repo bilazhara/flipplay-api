@@ -1,40 +1,92 @@
-:root { --ink: #4a3b63; --pink: #ffc8dd; --mint: #c7f0db; --lilac: #e2d4ff; --butter: #fff3b0; }
+:root { --ink: #7a3b55; --pink: #ff9ebb; --blush: #ffd6e3; --milk: #fffafc; --cream: #fff1c9; }
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 24px 16px; min-height: 100vh;
+  margin: 0; padding: 0 16px 32px; min-height: 100vh;
   font-family: "Fredoka", sans-serif; color: var(--ink);
-  background: #fff6fa radial-gradient(var(--pink) 3px, transparent 3px);
-  background-size: 28px 28px;
+  background-color: var(--milk);
+  background-image:
+    linear-gradient(90deg, rgba(255,158,187,.18) 50%, transparent 50%),
+    linear-gradient(rgba(255,158,187,.18) 50%, transparent 50%);
+  background-size: 44px 44px;
 }
-.card, .item, header {
-  background: #fff; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
-}
-.card { position: relative; max-width: 400px; margin: 48px auto; padding: 28px; border-radius: 32px; text-align: center; }
-.card::before {
-  content: ""; position: absolute; top: -14px; left: 32px; width: 90px; height: 26px;
-  background: var(--mint); transform: rotate(-8deg);
-}
-.mascot { font-size: 64px; animation: bounce 2s infinite; }
-@keyframes bounce { 50% { transform: translateY(-8px) rotate(6deg); } }
 h1 { margin: 4px 0; }
 .sub { text-align: center; }
-label { display: block; margin-top: 12px; text-align: left; font-weight: 600; }
-input { width: 100%; margin-top: 4px; padding: 11px 16px; font: inherit; color: var(--ink); background: var(--lilac); border: 2px solid var(--ink); border-radius: 99px; }
-input:focus { background: var(--butter); }
-button { margin-top: 16px; padding: 10px 26px; font: 600 1rem "Fredoka", sans-serif; color: var(--ink); background: var(--pink); border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 4px 0 var(--ink); cursor: pointer; }
-button:active { transform: translateY(4px); box-shadow: none; }
-button:disabled { opacity: .6; cursor: wait; }
-a { color: #8a4fd0; font-weight: 600; }
-.error { margin: 4px 0; color: #c2255c; font-size: .9rem; }
-header { max-width: 960px; margin: 0 auto 32px; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; border-radius: 99px; background: var(--butter); }
+a { color: #b83b6b; font-weight: 600; }
+
+header {
+  position: relative; max-width: 960px; margin: 0 auto 48px; padding: 16px 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  background: repeating-linear-gradient(90deg, var(--blush) 0 40px, #fff 40px 80px);
+  border: 3px solid var(--ink); border-top: 0;
+}
+header::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px;
+  background: radial-gradient(circle at 20px 0, var(--pink) 20px, transparent 21px);
+  background-size: 40px 20px;
+}
+header h1 { background: #fff; padding: 2px 18px; border-radius: 99px; border: 3px dashed var(--pink); }
 header button { margin: 0; }
-.grid { max-width: 960px; margin: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px; }
-.item { padding: 12px; border-radius: 20px; rotate: -1.5deg; text-align: center; }
-.item:nth-child(even) { rotate: 1.5deg; background: var(--mint); }
-.item:nth-child(3n) { background: var(--lilac); }
-.item h2 { font-size: 1.05rem; margin: 10px 0 4px; }
+
+.card, .item { position: relative; background: #fff; border: 3px solid var(--blush); box-shadow: 0 10px 0 var(--blush); }
+.card { max-width: 400px; margin: 56px auto; padding: 32px 28px; border-radius: 160px 160px 28px 28px; text-align: center; }
+.card::before, .item::before { content: "🎀"; position: absolute; left: 50%; top: -26px; translate: -50% 0; font-size: 36px; }
+.mascot { font-size: 68px; animation: wiggle 2.5s infinite; }
+@keyframes wiggle { 25% { rotate: -10deg; } 75% { rotate: 10deg; } }
+
+label { display: block; margin-top: 12px; text-align: left; font-weight: 600; }
+input, select { width: 100%; margin-top: 4px; padding: 11px 16px; font: inherit; color: var(--ink); background: var(--milk); border: 2px dashed var(--pink); border-radius: 16px; }
+input:focus, select:focus { background: var(--cream); outline: 3px solid var(--pink); }
+button { margin-top: 16px; padding: 10px 24px; font: 600 1rem "Fredoka", sans-serif; color: var(--ink); background: var(--pink); border: 3px solid #fff; outline: 2px solid var(--pink); border-radius: 99px; cursor: pointer; }
+button:hover { background: var(--cream); }
+button:focus-visible { outline: 3px solid var(--ink); }
+button:disabled { opacity: .6; cursor: wait; }
+.error { margin: 4px 0; color: #c2185b; font-size: .9rem; }
+
+.grid { max-width: 960px; margin: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px 28px; }
+.item { padding: 12px 12px 18px; border-radius: 12px; text-align: center; rotate: -2deg; }
+.item:nth-child(even) { rotate: 2deg; }
+.item:hover { rotate: 0deg; }
+.item h2 { font-size: 1.05rem; margin: 12px 0 4px; }
 .item p { margin: 2px 0; }
-.cover { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: grid; place-items: center; font-size: 56px; background: #fff; border-radius: 12px; }
+.cover { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: grid; place-items: center; font-size: 56px; background: var(--blush); border-radius: 90px 90px 12px 12px; }
 @media (prefers-reduced-motion: reduce) { .mascot { animation: none; } }
 
-select { width: 100%; padding: 11px 16px; font: inherit; background: var(--lilac); border: 2px solid var(--ink); border-radius: 99px; }
+/* stiker melayang di pinggir layar */
+body::before, body::after {
+  position: fixed; z-index: -1; font-size: 42px; line-height: 3.6;
+  white-space: pre; pointer-events: none; animation: float 5s ease-in-out infinite;
+}
+body::before { content: "🍓\A 🌸\A 🧁\A 💌"; left: 3vw; top: 14vh; }
+body::after { content: "🎀\A 🍰\A 💖\A 🍒"; right: 3vw; top: 20vh; animation-delay: -2.5s; }
+@keyframes float { 50% { transform: translateY(-18px) rotate(8deg); } }
+
+/* gelembung sapaan di atas kartu login dan daftar */
+.card:has(.mascot) h1 {
+  display: inline-block; padding: 4px 22px; background: var(--cream);
+  border: 3px solid var(--pink); border-radius: 99px; rotate: -3deg;
+}
+
+/* kartu konten selang-seling */
+.item:nth-child(4n+2) { background: #ffe6ee; }
+.item:nth-child(4n+3) { background: var(--cream); }
+.item:nth-child(even)::before { content: "🍓"; }
+.item:nth-child(3n)::before { content: "🌸"; }
+.item { transition: rotate .2s, scale .2s; }
+.item:hover { scale: 1.04; z-index: 1; }
+
+/* sembunyikan stiker di layar kecil */
+@media (max-width: 1100px) { body::before, body::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+.card:has(.mascot) h1 { rotate: 0deg; font-size: 1.6rem; }
+
+.item { cursor: pointer; }
+.popup { width: min(340px, 90vw); padding: 0; color: var(--ink); background: #fff; border: 4px solid var(--pink); border-radius: 32px; overflow-x: hidden; }
+.popup > div { position: relative; padding: 20px; text-align: center; overflow: hidden; }
+.popup::backdrop { background: rgba(122, 59, 85, .45); }
+.popup[open] { animation: pop .3s; }
+.popup img { width: 100%; max-height: 40vh; object-fit: cover; border-radius: 20px; }
+.fortune { padding: 8px 14px; background: var(--cream); border: 2px dashed var(--pink); border-radius: 16px; }
+.heart { position: absolute; top: 0; opacity: 0; pointer-events: none; animation: fall 2s ease-in; }
+@keyframes pop { from { scale: .6; } }
+@keyframes fall { 10% { opacity: 1; } 100% { translate: 0 420px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .popup[open] { animation: none; } .heart { display: none; } }
